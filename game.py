@@ -3,9 +3,19 @@ import pygame
 
 # pygame setup
 pygame.init()
-screen = pygame.display.set_mode((1280, 720))
+WIDTH = 600
+HEIGHT = 400
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
 clock = pygame.time.Clock()
 running = True
+
+donkey_surface = pygame.Surface((100,50))
+donkey_color = [112, 66, 1]
+donkey_surface.fill(donkey_color)
+donkey_x = 350
+speed = 1
+
+sky_blue = [155,221,255]
 
 while running:
     # poll for events
@@ -14,8 +24,13 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
+    donkey_x += speed
+
     # fill the screen with a color to wipe away anything from last frame
-    screen.fill((155,221,255))
+    screen.fill(sky_blue)
+
+    #blit in donkey
+    screen.blit(donkey_surface,(donkey_x, 100))
 
     # RENDER YOUR GAME HERE
 
